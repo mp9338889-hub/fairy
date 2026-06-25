@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fairy Tale Mirror</title>
+    <style>
+        /* Modern, Magical Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #fd746c);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Forms */
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: #fd746c;
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(135deg, #fd746c, #ff9068);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(253, 116, 108, 0.4);
+        }
+
+        /* Routing Setup */
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Result Display Styles */
+        .result-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 1px solid #eee;
+        }
+
+        .char-img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <div id="page1" class="page active">
+            <h1>✨ The Magic Mirror ✨</h1>
+            <p>Welcome, traveler! Look inside the mirror to uncover which fairy tale character matches your inner soul today.</p>
+            <button onclick="goToPage('page2')">Begin Your Journey</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h2>Your Character Traits</h2>
+            <p>Please provide details about yourself to connect with the magic mirror:</p>
+            
+            <div class="form-group">
+                <label for="userName">Enter Your Name:</label>
+                <input type="text" id="userName" placeholder="Your name...">
+            </div>
+
+            <div class="form-group">
+                <label for="userMood">What is your mood today?</label>
+                <select id="userMood">
+                    <option value="adventurous">Adventurous & Bold</option>
+                    <option value="peaceful">Peaceful & Calm</option>
+                    <option value="clever">Clever & Creative</option>
+                </select>
+            </div>
+
+            <button onclick="revealRandomCharacter()">Consult the Mirror</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h2>Your Magic Match!</h2>
+            <div class="result-box">
+                <p id="resultText"></p>
+                <img id="charImage" class="char-img" src="" alt="Fairy Tale Character">
+            </div>
+            <button onclick="resetQuiz()">Try Again 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Simple page-switching router
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // List of all possible fairy tale character results with images
+        const fairyTaleCharacters = [
+            {
+                name: "Aladdin",
+                desc: "A clever and free-spirited soul who relies on quick wit and big dreams to conquer any obstacle!",
+                image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80" // Arabian nights aesthetic
+            },
+            {
+                name: "Cinderella",
+                desc: "A kind, resilient, and graceful person who keeps hope alive even when things get tough.",
+                image: "https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?w=500&q=80" // Glass slipper/sparkle aesthetic
+            },
+            {
+                name: "Robin Hood",
+                desc: "A brave outlaw of the woods! You are fiercely loyal to your friends and always fight for what is right.",
+                image: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=500&q=80" // Deep forest aesthetic
+            },
+            {
+                name: "The Fairy Godmother",
+                desc: "Wise, caring, and full of magic. You bring joy and solutions to the people around you.",
+                image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500&q=80" // Starry magic aesthetic
+            },
+            {
+                name: "Peter Pan",
+                desc: "You possess an eternal youthful spirit, a love for adventure, and a refusal to lose your sense of wonder!",
+                image: "https://images.unsplash.com/photo-150062234521c-a3b3c68b7833?w=500&q=80" // Fantasy island aesthetic
+            }
+        ];
+
+        // Core logic to shuffle and pick a random result every time
+        function revealRandomCharacter() {
+            const nameInput = document.getElementById('userName').value.trim();
+            const name = nameInput || "Mysterious Visitor";
+
+            // Pick a completely random index from our character array
+            const randomIndex = Math.floor(Math.random() * fairyTaleCharacters.length);
+            const pickedChar = fairyTaleCharacters[randomIndex];
+
+            // Update Page 3 content dynamically
+            document.getElementById('resultText').innerHTML = `
+                Greetings, <strong>${name}</strong>!<br><br>
+                The mirror has looked into your soul and found:<br>
+                <strong style="color: #fd746c; font-size: 1.6rem;">${pickedChar.name}</strong><br><br>
+                <em>"${pickedChar.desc}"</em>
+            `;
+            
+            // Set the corresponding image source
+            document.getElementById('charImage').src = pickedChar.image;
+
+            // Move to the results page
+            goToPage('page3');
+        }
+
+        // Reset fields and return to Page 1
+        function resetQuiz() {
+            document.getElementById('userName').value = "";
+            document.getElementById('userMood').selectedIndex = 0;
+            goToPage('page1');
+        }
+    </script>
+</body>
+</html>
